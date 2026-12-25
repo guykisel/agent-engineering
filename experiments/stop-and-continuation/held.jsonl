@@ -1,0 +1,4 @@
+{"action":"no interruption","first":"done","seen":["first","reminder"]}
+{"action":"queue","first":"done","seen":["first","person"]}
+{"action":"steer","first":"done","seen":["first","person"]}
+{"action":"abort while deciding","first":"unanswered","seen":["first","person"]}

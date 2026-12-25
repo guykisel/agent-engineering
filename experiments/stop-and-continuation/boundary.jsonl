@@ -1,0 +1,4 @@
+{"timing":"queued","onAbort":"keep","withdrawn":0,"atStop":"queued","final":"done","seen":[false,false,true]}
+{"timing":"queued","onAbort":"withdraw","withdrawn":1,"atStop":"unanswered","final":"unanswered","seen":[false,false,false]}
+{"timing":"late","onAbort":"keep","withdrawn":0,"atStop":"not yet admitted at Stop","final":"done","seen":[false,false,true]}
+{"timing":"late","onAbort":"withdraw","withdrawn":0,"atStop":"not yet admitted at Stop","final":"done","seen":[false,false,true]}

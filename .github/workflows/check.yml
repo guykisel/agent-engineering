@@ -1,0 +1,25 @@
+name: Check exercises
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify and extract chezmoi 2.75.0
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --max-time 60 -o cm.tgz https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_amd64.tar.gz
+          echo 'b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84  cm.tgz' | sha256sum --check
+          mkdir -p tools
+          tar -xzf cm.tgz -C tools chezmoi
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+      - run: python3 -I check.py --dotfiles
