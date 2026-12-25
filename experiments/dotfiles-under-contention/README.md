@@ -1,6 +1,8 @@
 # Dotfiles under contention
 
-**Let authors work in parallel. Serialize changes to the live home. Test the combined behavior.**
+**The check to borrow:** when two individually valid edits interact, test the combined result against a requirement that spans both. You can try this with [a print proof](../../docs/decision-clinic.md) instead of software.
+
+**The implementation here:** Git keeps separate proposals. Chezmoi copies configuration between a source directory and the files applications use. For writers sharing one live destination, this guide recommends one deployer at a time. Independent destinations do not need a shared deployment lock. A single writer can still make two incompatible edits.
 
 An agent raises the minimum worker count from 1 to 8. Another lowers the maximum from 10 to 4. Each proposal is valid. Git merges them without a conflict. The resulting pool must run at least eight jobs and at most four. Neither a clean merge nor a successful TOML parse can tell you whether this is a usable configuration.
 
@@ -8,9 +10,9 @@ This note and offline exercise are for teams considering how to manage concurren
 
 ## See the failure before changing the workflow
 
-Review `replay.py` first. From the extracted folder, run `python -I replay.py` (or `python3 -I replay.py` with the same prerequisites). Requires Python 3.11+, Git with `merge-tree --write-tree` (2.38+) and chezmoi on PATH. No pip packages. The script has no input paths. It creates throwaway directories, overrides Git configuration and home paths for child processes, gives chezmoi an empty config and separate state, and permits only local file transport for Git. The pushes are to a temporary bare repository. It does not read or install your real configs. Use trusted executables; this is not a security sandbox.
+Review `replay.py` first. From this directory, run `python -I replay.py` (or `python3 -I replay.py` with the same prerequisites). Requires Python 3.11+, Git with `merge-tree --write-tree` (2.38+) and chezmoi on PATH. No pip packages. The script has no input paths. It creates throwaway directories, overrides Git configuration and home paths for child processes, gives chezmoi an empty config and separate state, and permits only local file transport for Git. The pushes are to a temporary bare repository. It does not read or install your real configs. Use trusted executables; this is not a security sandbox.
 
-Tested on Windows with Python 3.12.9, Git 2.56.1.windows.2 and chezmoi 2.75.0. Other environments unverified. Expect two version lines, then:
+Tested on Windows with Python 3.12.9, Git 2.56.1.windows.2 and chezmoi 2.75.0. The [Linux workflow](../../.github/workflows/check.yml) also runs this example with chezmoi 2.75.0. Do not assume other versions behave identically. Expect two version lines, then:
 
 ```text
 REPRODUCED: verify passes after the uncommitted source change disappears

@@ -1,20 +1,21 @@
 # Agent Engineering
 
-Practical exercises for people who build, use or supervise AI agents. Each starts with a result that sounds reassuring and asks what it actually proves.
+How do you know whether an AI assistant's recommendation is safe to act on? Start with a decision, then test what the evidence actually supports.
 
-> Two agents edit a worker pool. One raises the minimum from 1 to 8. The other lowers the maximum from 10 to 4. Both proposals pass their checks. Git merges them cleanly. How many workers can the pool run?
+> After a lesson revision, 74 out of 100 learners finished unaided, up from 56. The class also had more experienced learners. Should the school keep the new lesson?
 
-[Reproduce the merge](experiments/dotfiles-under-contention/README.md) or [read the field guide](docs/field-guide.md) for a way to catch it before deployment.
+[Work through the numbers](docs/decision-clinic.md) before reading the answer. The same page lets you check a library's publicity claim and decide whether a festival poster is ready to print. No software required.
 
 ## Pick a question
 
 | Question | Exercise | What you need |
 | --- | --- | --- |
+| Can a correct number support the wrong decision? | [Decision clinic](docs/decision-clinic.md) · three worked cases | A reader or discussion group |
 | Would the recommendation change if one fact changed? | [Decision Pairs](experiments/decision-pairs/README.md) · six short briefs and a facilitator key | A reader. No software required. |
 | Can two writers lose work even when verification passes? | [Dotfiles Under Contention](experiments/dotfiles-under-contention/README.md) · disposable Git and chezmoi exercise | Python 3.11+, Git 2.38+, chezmoi |
 | Can a reminder start work after someone presses Stop? | [Stop and Continuation](experiments/stop-and-continuation/README.md) · eight controlled interleavings | Read the traces, or replay with matching local Pi packages and Node |
 
-**Start without installing anything:** give a colleague [one brief](experiments/decision-pairs/cases/04.md) without the rest of the repository. Save the first answer. Follow the [facilitator instructions](experiments/decision-pairs/README.md) before revealing its counterpart.
+**For a blind exercise:** give a colleague [one brief](experiments/decision-pairs/cases/04.md) without the rest of the repository. Save the first answer. Follow the [facilitator instructions](experiments/decision-pairs/README.md) before revealing its counterpart.
 
 ## Use the methods
 

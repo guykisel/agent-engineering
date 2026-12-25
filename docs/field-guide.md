@@ -1,6 +1,10 @@
 # What would a passing check miss?
 
-A check can report exactly what it measured and still support the wrong decision. Before acting on a pass, finish this sentence: **“This could be green even if …”** Pick a plausible ending that would change what you do. Test that one first.
+A check can report exactly what it measured and still support the wrong decision. Before acting on a pass, finish this sentence: **“This check could pass even if …”** Pick a plausible ending that would change what you do. Test that one first.
+
+## Choose a check that fits the decision
+
+If a recommendation depends on a summary, try [three cases from education, research and creative production](decision-clinic.md). If it depends on two changes working together, try the example below. Neither path requires running code.
 
 ## A worked example: two agents, one worker pool
 
@@ -26,6 +30,12 @@ A 3–4 control passes the same invariant. That shows the check can accept a val
 | Wrong unit of success | Fewer recorded failures | Count people who completed the task without assistance, not attempts. [Brief](../experiments/decision-pairs/cases/09.md) |
 
 The first three rows describe reproducible mechanisms. The last two are invented decision exercises, not observed rates of agent failure.
+
+## How far does a result travel?
+
+- **Observation:** the [recorded traces](../experiments/stop-and-continuation/boundary.jsonl) show a late reminder reaching a scripted model in one runtime version. They do not show how often this happens in use.
+- **Inference:** a queue that drops pending work may still admit a late request. Before applying this to another system, check whether it also invalidates outstanding requests.
+- **Choice:** for an optional retry, prefer cancellation over surprise work. For a required receipt of an already completed payment, dropping the notification might be the error. Identify what the person actually stopped.
 
 ## Three operating principles
 

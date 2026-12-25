@@ -9,4 +9,6 @@ Each folder contains a standalone `SKILL.md` with a name, a short trigger and in
 | Did our results improve? | [Dataset comparison](dataset-comparison/SKILL.md) | A lost duplicate offset by one unrelated addition |
 | Should we adopt this tool? | [Dependency review](dependency-review/SKILL.md) | A mature product with a new, untested integration |
 
+For a nontechnical trial, use just the question and records from a [decision clinic case](../docs/decision-clinic.md). Withhold the discussion. The learner table tests whether the reader notices a change in class composition; the library brief tests whether they count citations or independent measurements.
+
 Try the same task with and without the method in separate contexts. Keep evidence, available tools and budget comparable. Decide in advance what would change your decision. Compare correct actions, missing evidence, time and unnecessary work, not whether an answer copied the checklist. A single comparison can expose a failure; it cannot rank models or establish general effectiveness.

@@ -2,6 +2,14 @@
 
 An isolated Pi Durable and Pi Roam 1.10.0 reproduction. The assertions describe observed behavior, including the unwanted cases. Passing the tests does **not** mean every design is safe.
 
+## Read the result without Pi
+
+Imagine asking an assistant to stop drafting. The assistant cancels everything on its list. A timer that was about to put “continue drafting” on the list fires a moment later. Can that old task restart without a new request?
+
+In the [first trace](boundary.jsonl), each `seen` entry corresponds to a model request. The final `true` in both `late` rows means the reminder reached a third request, even when queued reminders would have been withdrawn. In the [second trace](held.jsonl), `person` means the next input came from the simulated user rather than the automatic reminder.
+
+**Try the question elsewhere:** pause a discretionary retry just before it joins the queue. Cancel the task, then release the retry. Observe whether work starts, not just whether the queue looked empty at cancellation. Use a harmless test double. If the system has no delayed producer or checks a cancellation token before admission, this particular failure may not apply.
+
 ## Question
 
 An extension wants to give a task one more chance to finish. If a person intervenes, can the automated reminder still reach the model? In particular, is it sufficient to set `onAbort: "withdraw"`?
