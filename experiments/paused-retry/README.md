@@ -50,4 +50,6 @@ The [script](replay.py) checks 50 traces: five policies, five positions and two 
 
 This is a deterministic model, not a device test or a failure rate. It assumes a single retry, a reliable saved flag, and, for the last row, a permission check inseparable from accepting work. If a worker can check permission, wait, and then start using its earlier answer, the last row need not hold. To test a real system safely, hold a fake worker just after that check, pause, then release it. Observe whether the destination accepts anything, not just whether the controller reports success.
 
+**Next:** [Resume the old job or issue a new one?](restart.md) holds a worker across controller replacement and checks what a SQLite destination accepted.
+
 Compare [a controlled runtime example of a late reminder](../stop-and-continuation/README.md) and [the timed-out install exercise](https://guykisel.github.io/game-production-engineering/practice/takeover/).
