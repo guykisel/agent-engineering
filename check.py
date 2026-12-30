@@ -35,7 +35,7 @@ def content():
     key = (pairs / 'KEY.md').read_text(encoding='utf8')
     entries = re.findall(r'^## (\d{2}) and (\d{2}) ', key, re.M)
     ids = [n for pair in entries for n in pair]
-    require(len(ids) == len(set(ids)) == 6, 'expected three disjoint pairs')
+    require(len(ids) == len(set(ids)) == 14, 'expected seven disjoint pairs')
     require({p.stem for p in (pairs/'cases').glob('*.md')} == set(ids), 'case list differs')
     with (pairs/'scores.csv').open(encoding='utf8', newline='') as f:
         rows = list(csv.DictReader(f))
@@ -46,7 +46,7 @@ def content():
                 f'{pair}: expected one changed line')
     for name in ('boundary', 'held'):
         require(len(trace(name)) == 4, f'{name}: expected four records')
-    print(f'Local links, {len(skills)} skill headers, 3 pairs, worksheet and trace shapes passed.', flush=True)
+    print(f'Local links, {len(skills)} skill headers, {len(entries)} pairs, worksheet and trace shapes passed.', flush=True)
 
 
 def trace(name):

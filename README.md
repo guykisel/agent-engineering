@@ -11,7 +11,7 @@ How do you know whether an AI assistant's recommendation is safe to act on? Star
 | Question | Exercise | What you need |
 | --- | --- | --- |
 | Can a correct number support the wrong decision? | [Decision clinic](docs/decision-clinic.md) · three worked cases | A reader or discussion group |
-| Would the recommendation change if one fact changed? | [Decision Pairs](experiments/decision-pairs/README.md) · six short briefs and a facilitator key | A reader. No software required. |
+| Would the recommendation change if one fact changed? | [Decision Pairs](experiments/decision-pairs/README.md) · fourteen short briefs and a facilitator key | A reader. No software required. |
 | Can two writers lose work even when verification passes? | [Dotfiles Under Contention](experiments/dotfiles-under-contention/README.md) · disposable Git and chezmoi exercise | Python 3.11+, Git 2.38+, chezmoi |
 | Can a reminder start work after someone presses Stop? | [Stop and Continuation](experiments/stop-and-continuation/README.md) · eight controlled interleavings | Read the traces, or replay with matching local Pi packages and Node |
 | Does asking for help pause a retry? | [The unanswered question](experiments/paused-retry/README.md) · five timing cases and a controller restart | Read the table or run Python 3.11+ |
