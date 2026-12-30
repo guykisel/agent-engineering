@@ -10,6 +10,7 @@ How do you know whether an AI assistant's recommendation is safe to act on? Star
 
 | Question | Exercise | What you need |
 | --- | --- | --- |
+| Which missing fact matters, and what should the recipient do? | [One check left](docs/one-check.md) · two exercises | A reader or discussion group |
 | Can a correct number support the wrong decision? | [Decision clinic](docs/decision-clinic.md) · three worked cases | A reader or discussion group |
 | Would the recommendation change if one fact changed? | [Decision Pairs](experiments/decision-pairs/README.md) · fourteen short briefs and a facilitator key | A reader. No software required. |
 | Can two writers lose work even when verification passes? | [Dotfiles Under Contention](experiments/dotfiles-under-contention/README.md) · disposable Git and chezmoi exercise | Python 3.11+, Git 2.38+, chezmoi |
